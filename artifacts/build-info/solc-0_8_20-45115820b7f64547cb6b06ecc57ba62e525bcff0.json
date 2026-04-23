@@ -1,0 +1,42 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_20-45115820b7f64547cb6b06ecc57ba62e525bcff0",
+  "solcVersion": "0.8.20",
+  "solcLongVersion": "0.8.20+commit.a1b79de6",
+  "compilerType": "solc",
+  "userSourceNameMap": {
+    "contracts/Token.sol": "project/contracts/Token.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "shanghai",
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Token.sol": {
+        "content": "// SPDX-License-Identifier: UNLICENSED\npragma solidity >=0.5.0 <0.9.0;\n\ncontract Token{\n    string public name=\"HARDHAT TOKEN\";\n    string public symbol = \"HHT\";\n    uint public totalSupply = 10000;\n    address public owner;\n\n    mapping(address=>uint256) balances;\n\n    constructor(){\n        balances[msg.sender] = totalSupply;\n        owner=msg.sender;\n    }\n\n    function balanceOf( address account) external view returns(uint){\n        return balances[account];\n    }\n\n    function transfer(address to, uint amount) external {\n        require(balances[msg.sender] >= amount, \"Not Enough tokens\");\n        balances[msg.sender] -= amount;\n        balances[to]+=amount;\n    }\n}\n"
+      }
+    }
+  }
+}
