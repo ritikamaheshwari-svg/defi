@@ -1,6 +1,4 @@
 const {expect} = require("chai");
-const { ethers } = require("ethers");
-const { isCallTrace } = require("hardhat/internal/hardhat-network/stack-traces/message-trace");
 
 describe("Token contract", function (){
      it("Deployment should assign the total supplt of tokens tp the owner", async function(){
@@ -10,5 +8,7 @@ describe("Token contract", function (){
         const Token = await ethers.getContractFactory("Token");
         const hardhatToken = await Token.deploy();
         const ownerBalance = await hardhatToken.balanceOf(owner.address);
+        console.log("OwnerAddress:", owner.address);
+        expect(await hardhatToken.totalSupply()).to.equal(ownerBalance);
      })
 })
